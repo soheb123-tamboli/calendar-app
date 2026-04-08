@@ -1,0 +1,326 @@
+.calendar-container {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease;
+  width: 100%;
+}
+
+.calendar-binding {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 10%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.binding-ring {
+  width: 10px;
+  height: 25px;
+  background: linear-gradient(to right, #475569, #94a3b8, #475569);
+  border-radius: 5px;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.4), 0 2px 4px rgba(0,0,0,0.6);
+  margin-top: -30px;
+}
+
+.calendar-bottom-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  gap: 2rem;
+  background: var(--card-bg);
+  transition: background-color 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .calendar-bottom-panel {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+  }
+}
+
+/* CalendarHero.css styles included here for simplicity */
+.calendar-hero {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background-color: var(--primary-color);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .calendar-hero {
+    height: 400px;
+  }
+}
+
+.hero-image-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.3) 100%);
+}
+
+.hero-shape-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  transform: rotate(180deg);
+}
+
+.hero-shape-divider svg {
+  position: relative;
+  display: block;
+  width: calc(130% + 1.3px);
+  height: 80px;
+  transform: rotateY(180deg);
+}
+
+.hero-shape-divider .shape-fill {
+  fill: var(--card-bg);
+  transition: fill 0.3s ease;
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  text-align: right;
+  color: white;
+  z-index: 2;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-year {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: 2px;
+  opacity: 0.9;
+}
+
+.hero-month {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+
+@media (min-width: 768px) {
+  .hero-year { font-size: 2rem; }
+  .hero-month { font-size: 3.5rem; }
+}
+
+/* Notes section */
+.notes-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-right: 1rem;
+}
+
+.notes-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.notes-textarea {
+  flex-grow: 1;
+  width: 100%;
+  min-height: 150px;
+  border: none;
+  background: transparent;
+  resize: none;
+  line-height: 2rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  outline: none;
+  
+  /* Lined paper effect */
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    var(--border-color) 31px,
+    var(--border-color) 32px
+  );
+  background-attachment: local;
+}
+
+/* Calendar Grid */
+.calendar-grid-container {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.nav-btn {
+  background: var(--bg-color);
+  color: var(--text-main);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.days-header span:nth-child(6),
+.days-header span:nth-child(7) {
+  color: var(--primary-color); /* Weekend highlight */
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.day-cell {
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+/* Specific Day States */
+.day-cell.empty {
+  cursor: default;
+}
+
+.day-cell.today {
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  font-weight: 800;
+}
+
+.day-cell.today.selected-start,
+.day-cell.today.selected-end {
+  border-color: transparent;
+  color: white;
+}
+
+.day-cell.prev-month {
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+.day-cell.weekend {
+  color: var(--primary-color);
+}
+
+.day-cell:hover:not(.empty) {
+  background-color: var(--bg-color);
+}
+
+/* Range Selection Styling */
+.day-cell.selected-start,
+.day-cell.selected-end {
+  background-color: var(--primary-color);
+  color: white;
+  z-index: 2;
+}
+
+.day-cell.selected-in-range {
+  background-color: var(--selected-bg);
+  border-radius: 0; /* flat edges for continuous range look */
+}
+
+.day-cell.selected-start.has-end {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.day-cell.selected-end.has-start {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* Add an active ring animation */
+.day-cell.selected-start::after,
+.day-cell.selected-end::after {
+  content: '';
+  position: absolute;
+  top: -4px; right: -4px; bottom: -4px; left: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-color);
+  opacity: 0.5;
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0; transform: scale(0.9); }
+  50% { opacity: 0.5; transform: scale(1.1); }
+}
+
+.animate-fade {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
